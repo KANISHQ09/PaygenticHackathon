@@ -1,0 +1,29 @@
+version = 1
+
+services {
+  web {
+    build {
+      // Auto-detects Node.js via package.json
+    }
+    runtime {
+      port = 8080
+    }
+    env {
+      // Platform will automatically inject Postgres and Redis vars via the addons
+      DATABASE_URL = "${{db.DATABASE_URL}}"
+      REDIS_URL = "${{cache.REDIS_URL}}"
+      LOCUS_API_KEY = "${{env.LOCUS_API_KEY}}"
+    }
+  }
+}
+
+addons {
+  db {
+    type = "postgres"
+    plan = "hobby"
+  }
+  cache {
+    type = "redis"
+    plan = "hobby"
+  }
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paygentic Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <div class="background-globes">
+    <div class="globe globe-top"></div>
+    <div class="globe globe-bottom"></div>
+  </div>
+
+  <div class="container">
+    <header class="glass-panel main-header">
+      <div class="header-content">
+        <div class="logo-area">
+          <div class="logo-icon"><i data-lucide="zap"></i></div>
+          <div class="logo-text">
+            <h1>Paygentic</h1>
+            <span class="badge mode-badge" id="modeBadge">Mock Mode</span>
+          </div>
+        </div>
+        <p class="tagline">Autonomous agent infrastructure for frictionless payments</p>
+      </div>
+      
+      <div id="statsBar" class="stats-bar">
+        <div class="stat">
+          <i data-lucide="mail"></i>
+          <div><span class="label">Emails:</span> <span class="value" id="valEmails">0</span></div>
+        </div>
+        <div class="stat">
+          <i data-lucide="credit-card"></i>
+          <div><span class="label">Paid:</span> <span class="value" id="valCheckouts">0</span></div>
+        </div>
+        <div class="stat">
+          <i data-lucide="wallet"></i>
+          <div><span class="label">Balance:</span> <span class="value" id="valBalance">$2,450.00</span></div>
+        </div>
+        <div class="stat inbox-stat">
+          <i data-lucide="hard-drive"></i>
+          <div><span class="label">Inbox ID:</span> <span class="value truncate" id="valInbox">Initializing...</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="glass-panel main-panel">
+        <h2>Send Premium AI Email (x402)</h2>
+        <form id="emailForm">
+          <div class="input-group">
+            <label for="toEmail">Recipient Email</label>
+            <input type="email" id="toEmail" required placeholder="user@example.com">
+          </div>
+          <div class="input-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" required placeholder="Hello from the Agent">
+          </div>
+          <div class="input-group">
+            <label for="body">Message Body</label>
+            <textarea id="body" rows="4" required placeholder="AI generated response here..."></textarea>
+          </div>
+          <button type="submit" id="btnEmail" class="btn primary-btn">Send Premium Email</button>
+          <div id="emailMsg" class="msg"></div>
+        </form>
+      </section>
+
+      <section class="glass-panel main-panel">
+        <h2>Pay Checkout Session</h2>
+        <p class="subtitle">Simulate the AI agent programmatically paying a pending external checkout session via the Locus Checkout SDK.</p>
+        <form id="payForm">
+          <div class="input-group">
+            <label for="sessionId">Session ID</label>
+            <input type="text" id="sessionId" required placeholder="cs_xyz123...">
+          </div>
+          <button type="submit" id="btnPay" class="btn secondary-btn">Pay Session</button>
+          <div id="payMsg" class="msg"></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="grid">
+      <section class="glass-panel list-panel">
+        <h3>Recent Emails</h3>
+        <ul id="emailList" class="activity-list"></ul>
+      </section>
+      <section class="glass-panel list-panel">
+        <h3>Recent Checkouts</h3>
+        <ul id="checkoutList" class="activity-list"></ul>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
